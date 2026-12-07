@@ -34,10 +34,12 @@ public class RecipeManager {
         Bukkit.removeRecipe(key); // safe on reload
         ShapedRecipe r = new ShapedRecipe(key, ToolItems.create(type));
         r.shape(shape);
-        r.setIngredient('I', Material.NETHERITE_INGOT);
-        r.setIngredient('S', Material.NETHERITE_SCRAP);
-        r.setIngredient('G', Material.GOLD_INGOT);
-        r.setIngredient('T', Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
+        String all = String.join("", shape);
+        // Paper rejects ingredients whose symbol is not in the shape, so only set the ones used.
+        if (all.indexOf('I') >= 0) r.setIngredient('I', Material.NETHERITE_INGOT);
+        if (all.indexOf('S') >= 0) r.setIngredient('S', Material.NETHERITE_SCRAP);
+        if (all.indexOf('G') >= 0) r.setIngredient('G', Material.GOLD_INGOT);
+        if (all.indexOf('T') >= 0) r.setIngredient('T', Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
         // Any netherite tool of that type (enchanted/damaged/renamed) is accepted in the center.
         r.setIngredient('X', new RecipeChoice.MaterialChoice(type.material()));
         Bukkit.addRecipe(r);
