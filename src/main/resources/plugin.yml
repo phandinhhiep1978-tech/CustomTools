@@ -1,0 +1,15 @@
+name: CustomTools
+version: 1.0.0
+main: me.customtools.Main
+api-version: '1.20'
+description: 5 custom Netherite tools with AOE abilities (sword upgrader, tree capitator, 3x3 pickaxe/shovel/hoe).
+commands:
+  customtools:
+    description: Admin command for CustomTools
+    usage: /customtools give <player> <sword|axe|pickaxe|shovel|hoe>
+    aliases: [ctools]
+    permission: customtools.admin
+permissions:
+  customtools.admin:
+    description: Allows /customtools give
+    default: op
